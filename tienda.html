@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://ssing-obra.ssingbuildcodes.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://ssing-obra.ssingbuildcodes.workers.dev https://open.er-api.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tienda | SSING BUILD CODES SAS</title>
@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -41,6 +41,7 @@
             <span class="eyebrow">Tienda</span>
             <h1>Software, obra e ingeniería<br>en un solo lugar</h1>
             <p class="lead">Licencias de nuestros programas, construcción, remodelaciones y diseños. Agregue lo que necesita a su pedido y envíelo por WhatsApp: le respondemos con la cotización.</p>
+            <p class="nota-cop"><i class="fa-solid fa-coins"></i> Todos los precios están en <b>pesos colombianos (COP)</b>. ¿Necesita el valor en dólares? Pregúntele al asesor del chat.</p>
             <div class="shop-steps">
                 <span><b>1</b> Elija</span><i class="fa-solid fa-chevron-right"></i>
                 <span><b>2</b> Agregue al pedido</span><i class="fa-solid fa-chevron-right"></i>
@@ -109,7 +110,7 @@
 
     <script src="js/legal.js?v=1"></script>
     <script>document.write('<script src="promociones/promociones.js?t=' + Math.floor(Date.now() / 600000) + '"><\/script>');</script>
-    <script src="js/tienda.js?v=17"></script>
+    <script src="js/tienda.js?v=18"></script>
     <script>
         function siguienteFoto(img) {
             const otras = img.dataset.otras ? img.dataset.otras.split("|") : [];
@@ -170,6 +171,7 @@
                 const antes = pr && p.precio ? p.precio : p.antes;
                 const reg = conRegalo(p);
                 const tag = pr ? `-${pr.descuento}%` : (reg ? '<i class="fa-solid fa-gift"></i> Con regalo' : "");
+                const mes = p.mensual ? P.find(x => x.id === p.mensual) : null;   // opción de pago mensual en la misma tarjeta
                 return `<article class="product${pr || reg || p.esPaquete ? " en-promo" : ""}" data-id="${p.id}">
                     <div class="product-media"><i class="fa-solid ${p.icono || "fa-cube"}"></i>${media}${p.etiqueta ? `<span class="ribbon">${p.etiqueta}</span>` : ""}${tag ? `<span class="promo-tag">${tag}</span>` : ""}</div>
                     <div class="product-body">
@@ -183,6 +185,8 @@
                                 <button type="button" class="btn btn-primary btn-sm" data-add="${p.id}"><i class="fa-solid fa-plus"></i> Agregar</button>
                             </div>
                         </div>
+                        ${mes ? `<div class="mensual-op"><span>o pague mes a mes: <b>${precioTxt(mes)}</b>/mes</span>
+                            <button type="button" class="btn btn-ghost btn-sm" data-add="${mes.id}" data-txt="Mensual"><i class="fa-solid fa-plus"></i> Mensual</button></div>` : ""}
                     </div>
                 </article>`;
             }
@@ -197,7 +201,7 @@
                 const cats = filtro === "*" ? TIENDA.categorias.slice().sort((a, b) => pos(a) - pos(b)) : TIENDA.categorias;
                 cats.forEach(c => {
                     if (filtro !== "*" && filtro !== c.id) return;
-                    const lista = P.filter(p => p.categoria === c.id &&
+                    const lista = P.filter(p => p.categoria === c.id && !p.esMensual &&
                         (!q || norm(p.nombre + " " + p.descripcion + " " + (p.incluye || []).join(" ")).includes(q)));
                     if (!lista.length) return;
                     hay = true;
@@ -234,7 +238,7 @@
                 document.querySelectorAll("[data-add]").forEach(b => {
                     const en = !!pedido[b.dataset.add];
                     b.classList.toggle("added", en);
-                    b.innerHTML = en ? '<i class="fa-solid fa-check"></i> En el pedido' : '<i class="fa-solid fa-plus"></i> Agregar';
+                    b.innerHTML = en ? '<i class="fa-solid fa-check"></i> En el pedido' : '<i class="fa-solid fa-plus"></i> ' + (b.dataset.txt || "Agregar");
                 });
             }
 
@@ -327,6 +331,6 @@
     </script>
     <script src="js/main.js?v=7"></script>
     <script src="js/temas.js?v=7"></script>
-    <script src="js/asesor.js?v=6"></script>
+    <script src="js/asesor.js?v=8"></script>
 </body>
 </html>

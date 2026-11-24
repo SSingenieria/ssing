@@ -9,14 +9,36 @@
     const WHATSAPP = "573116619341";
     const T = typeof TIENDA !== "undefined" ? TIENDA : null;
 
-    const pesos = n => "$" + Number(n).toLocaleString("es-CO");
+    // Los precios están en pesos colombianos (COP). En dólares solo si el cliente lo pide (tasa del día; si falla, TASA_USD).
+    let TASA_USD = 3500, tasaHoy = false;               // pesos por 1 dólar (respaldo aproximado)
+    async function cargarTasa() {
+        if (tasaHoy) return;
+        try {
+            const r = await fetch("https://open.er-api.com/v6/latest/USD");
+            const c = r.ok ? (await r.json()).rates.COP : 0;
+            if (c > 1000) { TASA_USD = c; tasaHoy = true; }
+        } catch (e) {}
+    }
+    let enUSD = false;                                   // true mientras se arma la respuesta en dólares
+    const pesos = n => enUSD ? "US$" + Math.round(n / TASA_USD).toLocaleString("en-US")
+                             : "$" + Number(n).toLocaleString("es-CO");
     function precio(id) {
         const p = T && T.producto(id);
         if (!p || !p.precio) return "";
         const fin = T.precioFinal ? T.precioFinal(p) : p.precio;
         const u = /mes/.test(p.unidad) ? "/mes" : /único/.test(p.unidad) ? " pago único" : "/año";
-        return fin !== p.precio ? `<s>${pesos(p.precio)}</s> <b>${pesos(fin)}</b>${u}` : `<b>${pesos(p.precio)}</b>${u}`;
+        const m = enUSD ? "" : " COP";
+        return fin !== p.precio ? `<s>${pesos(p.precio)}</s> <b>${pesos(fin)}${m}</b>${u}` : `<b>${pesos(p.precio)}${m}</b>${u}`;
     }
+    const listaPrecios = () => `<ul>
+                <li>🔥 TOTAL, los 6 programas: ${precio("total-anual")} · ${precio("total-mensual")}</li>
+                <li>🧮 CalculosSSING TODO: ${precio("todo-anual")} · ${precio("todo-mensual")}</li>
+                <li>🏢 SSING-DETALLES TODO: ${precio("det-todo-anual")} · ${precio("det-todo-mensual")}</li>
+                <li>🏗️ Revit TODO (sin ETABS ni SAP2000): ${precio("rev-base-anual")} · ${precio("rev-base-mensual")}</li>
+                <li>🏗️ Revit TODO + modelos ETABS y SAP2000: ${precio("rev-todo-anual")} · ${precio("rev-todo-mensual")}</li>
+                <li>🧱 SSING A SAP AUTOMÁTICO: ${precio("sap-anual")} · ${precio("sap-mensual")}</li>
+                <li>🔩 SSING Conexiones (ETABS → RAM): ${precio("conex-anual")} · ${precio("conex-mensual")}</li></ul>`;
+    const NOTA_COP = `<p class="as-nota">💵 Precios en <b>pesos colombianos (COP)</b>. ¿Los quiere en dólares? Pulse «Ver en dólares».</p>`;
     const promoRevit = () => {
         const p = T && T.producto("rev-base-anual");
         const pr = p && T.promoDe ? T.promoDe(p) : null;
@@ -28,12 +50,14 @@
     const RESPUESTAS = {
         menu: () => ({ texto: "¿En qué le ayudamos?", botones: MENU }),
         programas: () => ({
-            texto: `<p>Tenemos 3 programas para ingenieros, con norma NSR-10:</p>
+            texto: `<p>Nuestros programas para ingenieros, con norma NSR-10:</p>
                 <p>🧮 <b>CalculosSSING</b>: 32 cálculos (zapatas, losas, muros, pilas, tanques…) con memoria en PDF y plano DXF.</p>
                 <p>🏢 <b>SSING-DETALLES</b>: arma el modelo en ETABS o SAP2000, revisa derivas y cortante y saca detalles de refuerzo y memoria.</p>
                 <p>🏗️ <b>SSING para Revit</b>: acero en cualquier modelo, planos de arquitectura a 3D, topografía, entorno, IA y QR de obra.</p>
+                <p>🧱 <b>SSING A SAP AUTOMÁTICO</b> (nuevo): cimentaciones de ETABS a SAP2000 con chequeos NSR-10, planos y memoria.</p>
+                <p>🔩 <b>SSING Conexiones</b> (nuevo): nudos de ETABS a RAM Connection.</p>
                 <p>🎁 Puede <b>probarlos gratis</b> antes de comprar.</p>`,
-            botones: [["CalculosSSING", "calculos"], ["SSING-DETALLES", "detalles"], ["SSING para Revit", "revit"], ["Precios", "precios"], ["Prueba gratis", "prueba"], ["Menú", "menu"]]
+            botones: [["CalculosSSING", "calculos"], ["SSING-DETALLES", "detalles"], ["SSING para Revit", "revit"], ["SSING A SAP", "sap"], ["SSING Conexiones", "conexiones"], ["Precios", "precios"], ["Prueba gratis", "prueba"], ["Menú", "menu"]]
         }),
         calculos: () => ({
             texto: `<p>🧮 <b>CalculosSSING</b>: 32 cálculos en 11 categorías (zapatas, vigas de cimentación, losas, escaleras, muros, muros de contención, pilas, pilotes, tanques, piscinas…) con memoria en PDF, plano DXF y el artículo NSR-10 de cada fórmula.</p>
@@ -50,16 +74,11 @@
             botones: [["Ver la tienda", "@tienda.html"], ["Prueba gratis", "prueba"], ["Soy de otro país", "pais"], ["Otros programas", "programas"], ["Menú", "menu"]]
         }),
         precios: () => ({
-            texto: `<p>Precios principales:</p><ul>
-                <li>🏗️ Revit TODO (sin ETABS ni SAP2000): ${precio("rev-base-anual")} · ${precio("rev-base-mensual")}</li>
-                <li>🏗️ Revit TODO + modelos ETABS y SAP2000: ${precio("rev-todo-anual")} · ${precio("rev-todo-mensual")}</li>
-                <li>🧮 CalculosSSING TODO: ${precio("todo-anual")} · ${precio("todo-mensual")}</li>
-                <li>🏢 SSING-DETALLES TODO: ${precio("det-todo-anual")} · ${precio("det-todo-mensual")}</li>
-                <li>🔥 TOTAL (todo junto): ${precio("total-anual")} · ${precio("total-mensual")}</li></ul>
+            texto: `<p>Precios principales:</p>${listaPrecios()}
                 ${promoRevit()}
                 <p>También hay licencia perpetua (pago único) y compra por categoría o por módulo.</p>
-                <p>¿Busca precio de construcción o de un diseño? Eso se cotiza según el proyecto.</p>`,
-            botones: [["Ver la tienda", "@tienda.html"], ["Licencia perpetua", "perpetua"], ["Prueba gratis", "prueba"],
+                <p>¿Busca precio de construcción o de un diseño? Eso se cotiza según el proyecto.</p>${NOTA_COP}`,
+            botones: [["Ver en dólares", "dolares"], ["Ver la tienda", "@tienda.html"], ["Licencia perpetua", "perpetua"], ["Prueba gratis", "prueba"],
                       ["Cotizar construcción", "cot:construccion"], ["Cotizar diseño o BIM", "cot:diseno"], ["Menú", "menu"]]
         }),
         perpetua: () => ({
@@ -68,8 +87,34 @@
                 <li>Revit TODO + ETABS y SAP2000: ${precio("perp-rev")}</li>
                 <li>CalculosSSING TODO: ${precio("perp-calc")}</li>
                 <li>SSING-DETALLES TODO: ${precio("perp-det")}</li>
-                <li>TOTAL: ${precio("perp-total")}</li></ul>`,
-            botones: [["Ver la tienda", "@tienda.html"], ["Hablar con un asesor real", "real"], ["Menú", "menu"]]
+                <li>SSING A SAP AUTOMÁTICO: ${precio("perp-sap")}</li>
+                <li>SSING Conexiones: ${precio("perp-conex")}</li>
+                <li>TOTAL (los 6 programas): ${precio("perp-total")}</li></ul>${NOTA_COP}`,
+            botones: [["Ver en dólares", "dolares"], ["Ver la tienda", "@tienda.html"], ["Hablar con un asesor real", "real"], ["Menú", "menu"]]
+        }),
+        moneda: () => ({
+            texto: `<p>💵 Los precios están en <b>pesos colombianos (COP)</b>, no en dólares. El signo $ es de peso colombiano.</p>
+                <p>Si quiere, se los paso en dólares (USD) aproximados.</p>`,
+            botones: [["Ver en dólares", "dolares"], ["Precios en pesos", "precios"], ["Menú", "menu"]]
+        }),
+        dolares: () => {
+            enUSD = true;
+            const t = `<p>💵 Precios aproximados en <b>dólares (USD)</b>:</p>${listaPrecios()}
+                <p>Perpetua TOTAL: ${precio("perp-total")}.</p>
+                ${promoRevit()}
+                <p class="as-nota">Conversión con la tasa ${tasaHoy ? "del día" : "aproximada"} (1 USD ≈ ${Math.round(TASA_USD).toLocaleString("es-CO")} COP). El precio oficial es en pesos colombianos; el valor final en dólares puede variar un poco según la tasa y el medio de pago.</p>`;
+            enUSD = false;
+            return { texto: t, botones: [["Precios en pesos", "precios"], ["Ver la tienda", "@tienda.html"], ["Hablar con un asesor real", "real"], ["Menú", "menu"]] };
+        },
+        sap: () => ({
+            texto: `<p>🧱 <b>SSING A SAP AUTOMÁTICO</b>: lee apoyos y reacciones de ETABS, diseña zapatas, losa de cimentación, pilas, pilotes y muros de contención con los chequeos NSR-10, arma el modelo en SAP2000 (placas sobre resortes) y saca planos DXF y memoria en Word y PDF.</p>
+                <p>${precio("sap-anual")} · ${precio("sap-mensual")} · perpetua ${precio("perp-sap")}</p>`,
+            botones: [["Ver la tienda", "@tienda.html?cat=programas"], ["Prueba gratis", "prueba"], ["Precios", "precios"], ["Menú", "menu"]]
+        }),
+        conexiones: () => ({
+            texto: `<p>🔩 <b>SSING Conexiones</b>: seleccione los nudos en ETABS y páselos a RAM Connection con perfiles, combinaciones y fuerzas (placas base, empalmes, viga-columna, viga-viga, cartelas y cerchas).</p>
+                <p>${precio("conex-anual")} · ${precio("conex-mensual")} · perpetua ${precio("perp-conex")}</p>`,
+            botones: [["Ver la tienda", "@tienda.html?cat=programas"], ["Prueba gratis", "prueba"], ["Precios", "precios"], ["Menú", "menu"]]
         }),
         revit: () => ({
             texto: `<p>🏗️ <b>SSING para Revit</b> (Revit 2023 a 2027): acero manual en cualquier modelo, revisión de choques, planos automáticos, arquitectura a 3D, topografía, entorno, asistente IA y QR de obra.</p>
@@ -145,17 +190,25 @@
     const PRECIO = /precio|cuesta|cuanto|valor|costo|tarifa/;
     const PROGRAMA = /programa|software|aplicacion|\bapp\b|plugin|complemento|licencia|calculosssing|ssing-detalles|descarga|instal/;
     function cualPrograma(n) {                    // de qué programa habla
+        if (/\bram\b|ram connection|conexion(es)? (de )?(acero|metalica)|placa base/.test(n)) return "conexiones";
+        if (/sap automatico|ssing a sap|cimentaciones? (de|desde) etabs|etabs a sap/.test(n)) return "sap";
         if (/revit/.test(n)) return "revit";
         if (/detalle|etabs|\bsap/.test(n)) return "detalles";
         if (/calculo|zapata|losa|muro|pila|pilote|tanque|piscina|escalera|cimentac/.test(n)) return "calculos";
         return null;
     }
+    const DOLAR = /dolar|\busd\b|\bus\$|gringo/;
     const CLAVES = [
+        // «¿los precios son en dólares?», «¿qué moneda?» → aclara que son pesos colombianos
+        [n => /moneda|pesos? colombian|\bcop\b/.test(n) || (DOLAR.test(n) && /\b(son|es|estan|vienen|esta)\b/.test(n) && !/\b(paso|pase|pasa|dame|deme|quiero|conviert|cuanto|cuesta|cuestan)\b/.test(n)), "moneda"],
+        // «precios en dólares», «¿cuánto en dólares?» → convierte
+        [DOLAR, "dolares"],
         [n => PRECIO.test(n) && (PROGRAMA.test(n) || cualPrograma(n) === "revit"), "precios"],     // «precio de los programas»
         [/prueba|gratis|demo|probar|trial/, "prueba"],
         [/perpetu|para siempre|pago unico/, "perpetua"],
         [/pais|extranjero|mi norma|otra norma|peru|ecuador|mexico|chile|bolivia|argentina|venezuela|panama|guatemala|honduras|salvador|nicaragua|costa rica|dominicana|espana|estados unidos/, "cot:pais"],   // «soy de Perú, ¿tienen programa con mi norma?»
         [n => PROGRAMA.test(n), n => cualPrograma(n) || "programas"],                             // «programa de cálculo»
+        [n => ["conexiones", "sap"].includes(cualPrograma(n)), n => cualPrograma(n)],
         [/revit/, "revit"],
         [/etabs|\bsap\b|sap2000/, "detalles"],
         [/constru|remodel|casa|obra|ampliac|segundo piso|acabad|cubierta|techo|enchape|pintur|placa|anden|cerramiento|hidrosanit|electric/, "cot:construccion"],
@@ -338,8 +391,19 @@
             return bot("Con gusto 🙌. Pulse el botón: se abre WhatsApp con el resumen de lo que preguntó y le responde una persona.",
                        [["Abrir WhatsApp", "wa:" + resumenChat()], ["Menú", "menu"]]);
         cot = null;
-        if (!T && (acc === "precios" || acc === "perpetua"))       // página sin tienda.js
-            return bot("Todos los precios, con la promoción del día, están en la tienda.", [["Ver la tienda", "@tienda.html"], ["Menú", "menu"]]);
+        if (!T && (acc === "precios" || acc === "perpetua" || acc === "dolares"))       // página sin tienda.js
+            return bot("Todos los precios (en pesos colombianos, COP), con la promoción del día, están en la tienda.", [["Ver la tienda", "@tienda.html"], ["Menú", "menu"]]);
+        if (acc === "dolares" && !tasaHoy) {                        // trae la tasa del día y luego responde
+            const espera = document.createElement("div");
+            espera.className = "as-msg as-bot";
+            espera.textContent = "Calculando en dólares…";
+            body.appendChild(espera); bajar();
+            return Promise.race([cargarTasa(), new Promise(r => setTimeout(r, 4000))]).then(() => {
+                espera.remove();
+                const r = RESPUESTAS.dolares();
+                bot(r.texto, r.botones);
+            });
+        }
         const r = (RESPUESTAS[acc] || RESPUESTAS.menu)();
         bot(r.texto, r.botones);
     }

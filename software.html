@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://ssing-obra.ssingbuildcodes.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://ssing-obra.ssingbuildcodes.workers.dev https://open.er-api.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CalculosSSING | Solicitar prueba o licencia</title>
@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -131,6 +131,33 @@
             </form>
         </div>
     </section>
+
+    <!-- Programas nuevos (precios en js/tienda.js: sap-anual y conex-anual) -->
+    <section class="section" id="nuevos" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-head" style="margin-bottom: 28px;"><span class="eyebrow">Programas nuevos</span>
+                <h2>Más herramientas para su modelo de ETABS</h2></div>
+            <div class="norms-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <div class="norm-card"><span class="tag">NUEVO · ETABS → SAP2000 · NSR-10 TÍTULO H</span><h4>SSING A SAP AUTOMÁTICO</h4>
+                    <p>Lee los apoyos y las reacciones de ETABS, diseña zapatas, losa de cimentación, pilas, pilotes y muros de contención con los chequeos NSR-10, arma el modelo en SAP2000 y saca planos DXF y memoria en Word y PDF.</p>
+                    <p style="margin-top:12px"><b data-precio="sap-anual"></b> <span data-precio="sap-mensual"></span></p>
+                    <a href="tienda.html?cat=programas" class="btn btn-ghost btn-sm" style="margin-top:12px"><i class="fa-solid fa-bag-shopping"></i> Ver en la tienda</a></div>
+                <div class="norm-card"><span class="tag">NUEVO · ETABS → RAM CONNECTION</span><h4>SSING Conexiones</h4>
+                    <p>Seleccione los nudos en ETABS y páselos a RAM Connection con perfiles, combinaciones y fuerzas: placas base, empalmes, viga-columna, viga-viga, cartelas y cerchas. Sin digitar a mano.</p>
+                    <p style="margin-top:12px"><b data-precio="conex-anual"></b> <span data-precio="conex-mensual"></span></p>
+                    <a href="tienda.html?cat=programas" class="btn btn-ghost btn-sm" style="margin-top:12px"><i class="fa-solid fa-bag-shopping"></i> Ver en la tienda</a></div>
+            </div>
+            <p class="nota-cop">Precios en pesos colombianos (COP). Escríbanos por WhatsApp para activar su prueba.</p>
+        </div>
+    </section>
+    <script>
+        addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-precio]").forEach(el => {   // precios desde js/tienda.js
+            const p = typeof TIENDA !== "undefined" && TIENDA.producto(el.dataset.precio);
+            if (!p) return el.remove();
+            const v = (TIENDA.precioFinal ? TIENDA.precioFinal(p) : p.precio).toLocaleString("es-CO");
+            el.textContent = /mes/.test(p.unidad) ? `· $${v} COP/mes` : `$${v} COP/año`;
+        }));
+    </script>
 
     <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
         <div class="modal-box">
@@ -273,9 +300,9 @@
         })();
     </script>
     <script>document.write('<script src="promociones/promociones.js?t=' + Math.floor(Date.now() / 600000) + '"><\/script>');</script>
-    <script src="js/tienda.js?v=17"></script>
+    <script src="js/tienda.js?v=18"></script>
     <script src="js/main.js?v=7"></script>
     <script src="js/temas.js?v=7"></script>
-    <script src="js/asesor.js?v=6"></script>
+    <script src="js/asesor.js?v=8"></script>
 </body>
 </html>

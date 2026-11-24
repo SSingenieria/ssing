@@ -4,6 +4,32 @@ Pegue aquí la foto de cada producto con el nombre EXACTO de abajo + .jpg
 (también sirve .png). Tamaño recomendado: 1200 x 540. Si no hay foto, sale el ícono.
 Si cambia el nombre del producto en js\tienda.js, cambie también el nombre de la foto.
 
+SSING BUILD CODE TOTAL · anual.jpg
+SSING BUILD CODE TOTAL · mensual.jpg
+Paquete BIM · DETALLES + REVIT · anual.jpg
+Paquete BIM · DETALLES + REVIT · mensual.jpg
+SSING para Revit TODO + modelos ETABS y SAP2000 · anual.jpg
+SSING para Revit TODO + modelos ETABS y SAP2000 · mensual.jpg
+SSING para Revit TODO (sin ETABS ni SAP2000) · anual.jpg
+SSING para Revit TODO (sin ETABS ni SAP2000) · mensual.jpg
+SSING BUILD CODE TOTAL · perpetua.jpg
+SSING BUILD CODE COMPLETO · perpetua.jpg
+CalculosSSING TODO · perpetua.jpg
+SSING-DETALLES TODO · perpetua.jpg
+SSING para Revit TODO + modelos ETABS y SAP2000 · perpetua.jpg
+SSING para Revit TODO (sin ETABS ni SAP2000) · perpetua.jpg
+Paquete Casa.jpg
+Paquete Edificio.jpg
+Paquete Cimentación profunda.jpg
+Paquete Contención.jpg
+Paquete Agua.jpg
+Exportar a Revit (se vende aparte).jpg
+Acero y revisión del modelo.jpg
+Planos a modelo 3D (arquitectura).jpg
+Terreno SSING.jpg
+Entorno.jpg
+Asistente IA.jpg
+QR de obra.jpg
 SSING BUILD CODE COMPLETO · anual.jpg
 SSING BUILD CODE COMPLETO · mensual.jpg
 CalculosSSING TODO · anual.jpg
