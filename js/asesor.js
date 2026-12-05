@@ -31,7 +31,7 @@
         return fin !== p.precio ? `<s>${pesos(p.precio)}</s> <b>${pesos(fin)}${m}</b>${u}` : `<b>${pesos(p.precio)}${m}</b>${u}`;
     }
     const listaPrecios = () => `<ul>
-                <li>🔥 TOTAL, los 6 programas: ${precio("total-anual")} · ${precio("total-mensual")}</li>
+                <li>🔥 TOTAL, los 5 programas: ${precio("total-anual")} · ${precio("total-mensual")}</li>
                 <li>🧮 CalculosSSING TODO: ${precio("todo-anual")} · ${precio("todo-mensual")}</li>
                 <li>🏢 SSING-DETALLES TODO: ${precio("det-todo-anual")} · ${precio("det-todo-mensual")}</li>
                 <li>🏗️ Revit TODO (sin ETABS ni SAP2000): ${precio("rev-base-anual")} · ${precio("rev-base-mensual")}</li>
@@ -54,7 +54,7 @@
                 <p>🧮 <b>CalculosSSING</b>: 32 cálculos (zapatas, losas, muros, pilas, tanques…) con memoria en PDF y plano DXF.</p>
                 <p>🏢 <b>SSING-DETALLES</b>: arma el modelo en ETABS o SAP2000, revisa derivas y cortante y saca detalles de refuerzo y memoria.</p>
                 <p>🏗️ <b>SSING para Revit</b>: acero en cualquier modelo, planos de arquitectura a 3D, topografía, entorno, IA y QR de obra.</p>
-                <p>🧱 <b>SSING A SAP AUTOMÁTICO</b> (nuevo): cimentaciones de ETABS a SAP2000 con chequeos NSR-10, planos y memoria.</p>
+                <p>🧱 <b>SSING A SAP AUTOMÁTICO</b> (nuevo): cimentaciones y tanques enterrados de ETABS a SAP2000 con chequeos NSR-10, planos y memoria.</p>
                 <p>🔩 <b>SSING Conexiones</b> (nuevo): nudos de ETABS a RAM Connection.</p>
                 <p>🎁 Puede <b>probarlos gratis</b> antes de comprar.</p>`,
             botones: [["CalculosSSING", "calculos"], ["SSING-DETALLES", "detalles"], ["SSING para Revit", "revit"], ["SSING A SAP", "sap"], ["SSING Conexiones", "conexiones"], ["Precios", "precios"], ["Prueba gratis", "prueba"], ["Menú", "menu"]]
@@ -89,7 +89,7 @@
                 <li>SSING-DETALLES TODO: ${precio("perp-det")}</li>
                 <li>SSING A SAP AUTOMÁTICO: ${precio("perp-sap")}</li>
                 <li>SSING Conexiones: ${precio("perp-conex")}</li>
-                <li>TOTAL (los 6 programas): ${precio("perp-total")}</li></ul>${NOTA_COP}`,
+                <li>TOTAL (los 5 programas): ${precio("perp-total")}</li></ul>${NOTA_COP}`,
             botones: [["Ver en dólares", "dolares"], ["Ver la tienda", "@tienda.html"], ["Hablar con un asesor real", "real"], ["Menú", "menu"]]
         }),
         moneda: () => ({
@@ -107,7 +107,7 @@
             return { texto: t, botones: [["Precios en pesos", "precios"], ["Ver la tienda", "@tienda.html"], ["Hablar con un asesor real", "real"], ["Menú", "menu"]] };
         },
         sap: () => ({
-            texto: `<p>🧱 <b>SSING A SAP AUTOMÁTICO</b>: lee apoyos y reacciones de ETABS, diseña zapatas, losa de cimentación, pilas, pilotes y muros de contención con los chequeos NSR-10, arma el modelo en SAP2000 (placas sobre resortes) y saca planos DXF y memoria en Word y PDF.</p>
+            texto: `<p>🧱 <b>SSING A SAP AUTOMÁTICO</b>: lee apoyos y reacciones de ETABS, diseña zapatas, losa de cimentación, pilas, pilotes y muros de contención con los chequeos NSR-10, arma el modelo en SAP2000 (placas sobre resortes) y saca planos DXF y memoria en Word y PDF. También tanques enterrados a SAP2000 y a Revit con su acero.</p>
                 <p>${precio("sap-anual")} · ${precio("sap-mensual")} · perpetua ${precio("perp-sap")}</p>`,
             botones: [["Ver la tienda", "@tienda.html?cat=programas"], ["Prueba gratis", "prueba"], ["Precios", "precios"], ["Menú", "menu"]]
         }),
