@@ -3,7 +3,7 @@
 Copie las fotos en la carpeta de su categoría, con números seguidos y en .jpg:
   cimentaciones\1.jpg, 2.jpg, 3.jpg ...
   calculos\1.jpg, 2.jpg ...
-  estructuras\  obras\  bim\  otros\
+  estructuras\  obras\  bim\  arquitectura\  remodelaciones\  inspeccion\  infraestructura\  seguridad\  otros\
 
 La página las muestra solas. Si salta un número (1, 2, 4) se detiene en el 2.
 Carpeta vacía = esa categoría no aparece. Todas vacías = la sección se oculta.
