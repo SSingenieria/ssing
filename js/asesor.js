@@ -52,9 +52,9 @@
         programas: () => ({
             texto: `<p>Nuestros programas para ingenieros, con norma NSR-10:</p>
                 <p>🧮 <b>CalculosSSING</b>: 32 cálculos (zapatas, losas, muros, pilas, tanques…) con memoria en PDF y plano DXF.</p>
-                <p>🏢 <b>SSING-DETALLES</b>: arma el modelo en ETABS o SAP2000, revisa derivas y cortante y saca detalles de refuerzo y memoria.</p>
+                <p>🏢 <b>SSING-DETALLES</b>: arma pórticos, cerchas, tanques elevados y graderías en ETABS o SAP2000, cada modelo con su memoria de cálculo incluida, y saca detalles de refuerzo.</p>
                 <p>🏗️ <b>SSING para Revit</b>: acero en cualquier modelo, planos de arquitectura a 3D, topografía, entorno, IA y QR de obra.</p>
-                <p>🧱 <b>SSING A SAP AUTOMÁTICO</b> (nuevo): cimentaciones y tanques enterrados de ETABS a SAP2000 con chequeos NSR-10, planos y memoria.</p>
+                <p>🧱 <b>SSING A SAP AUTOMÁTICO</b> (nuevo): cimentaciones, tanques enterrados, canales y escaleras a SAP2000 con chequeos NSR-10, planos y memoria.</p>
                 <p>🔩 <b>SSING Conexiones</b> (nuevo): nudos de ETABS a RAM Connection.</p>
                 <p>🎁 Puede <b>probarlos gratis</b> antes de comprar.</p>`,
             botones: [["CalculosSSING", "calculos"], ["SSING-DETALLES", "detalles"], ["SSING para Revit", "revit"], ["SSING A SAP", "sap"], ["SSING Conexiones", "conexiones"], ["Precios", "precios"], ["Prueba gratis", "prueba"], ["Menú", "menu"]]
@@ -67,9 +67,9 @@
             botones: [["Ver precios por categoría", "@tienda.html"], ["Prueba gratis", "prueba"], ["Soy de otro país", "pais"], ["Otros programas", "programas"], ["Menú", "menu"]]
         }),
         detalles: () => ({
-            texto: `<p>🏢 <b>SSING-DETALLES</b> (ETABS 18+ o SAP2000 v25+): arma el modelo, revisa cortante basal, derivas y torsión, saca la memoria en Word y PDF y los detalles de refuerzo en DXF.</p>
+            texto: `<p>🏢 <b>SSING-DETALLES</b> (ETABS 18+ o SAP2000 v25+): pórticos de concreto, pórticos metálicos, cerchas, cerchas de graderías, tanque elevado y graderías de concreto. Revisa cortante basal, derivas y torsión y saca los detalles de refuerzo en DXF. <b>La memoria en Word y PDF ya viene dentro de cada modelo</b>, no se compra aparte.</p>
                 <p>TODO: ${precio("det-todo-anual")} · ${precio("det-todo-mensual")}</p>
-                <p>Por paquete: modelo + memoria ${precio("det-modelo-memoria")} · detalles de refuerzo ${precio("det-dxf")}.</p>
+                <p>Por paquete: modelos con su memoria ${precio("det-modelo-memoria")} · detalles de refuerzo ${precio("det-dxf")}.</p>
                 <p>🌎 ¿Es de otro país? Lo adaptamos a su norma bajo pedido.</p>`,
             botones: [["Ver la tienda", "@tienda.html"], ["Prueba gratis", "prueba"], ["Soy de otro país", "pais"], ["Otros programas", "programas"], ["Menú", "menu"]]
         }),
@@ -107,7 +107,7 @@
             return { texto: t, botones: [["Precios en pesos", "precios"], ["Ver la tienda", "@tienda.html"], ["Hablar con un asesor real", "real"], ["Menú", "menu"]] };
         },
         sap: () => ({
-            texto: `<p>🧱 <b>SSING A SAP AUTOMÁTICO</b>: lee apoyos y reacciones de ETABS, diseña zapatas, losa de cimentación, pilas, pilotes y muros de contención con los chequeos NSR-10, arma el modelo en SAP2000 (placas sobre resortes) y saca planos DXF y memoria en Word y PDF. También tanques enterrados a SAP2000 y a Revit con su acero.</p>
+            texto: `<p>🧱 <b>SSING A SAP AUTOMÁTICO</b>: lee apoyos y reacciones de ETABS, diseña zapatas, losa de cimentación, pilas, pilotes y muros de contención con los chequeos NSR-10, arma el modelo en SAP2000 (placas sobre resortes) y saca planos DXF y memoria en Word y PDF. También tanques enterrados, canales y escaleras de concreto (recta, dos tramos, espiral y circular).</p>
                 <p>${precio("sap-anual")} · ${precio("sap-mensual")} · perpetua ${precio("perp-sap")}</p>`,
             botones: [["Ver la tienda", "@tienda.html?cat=programas"], ["Prueba gratis", "prueba"], ["Precios", "precios"], ["Menú", "menu"]]
         }),

@@ -36,12 +36,11 @@ CalculosSSING TODO · anual.jpg
 CalculosSSING TODO · mensual.jpg
 SSING-DETALLES TODO · anual.jpg
 SSING-DETALLES TODO · mensual.jpg
-Modelo ETABS + cortante basal + memoria de cálculo.jpg
+Modelos con su memoria de cálculo (ETABS o SAP2000).jpg
 Detalles de refuerzo con cualquier modelo (DXF y reporte de diseño).jpg
 CalculosSSING · Prueba 1 día.jpg
 Paquete adicional · Reportes en Word con su logo.jpg
 SSING-DETALLES · Memoria a su medida.jpg
-MemoriasSSING · Generador de memorias de cálculo.jpg
 Software a la medida.jpg
 Zapatas.jpg
 Vigas de cimentación.jpg
